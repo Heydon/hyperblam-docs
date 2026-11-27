@@ -19,6 +19,14 @@ elements:
   <analyser-blam id="analyser"></analyser-blam>
 </chain-blam>
 
+<chain-blam id="busWind">
+  <reverb-blam mix="1" cutoff="1000">
+    <sample-blam src="{{site.basedir}}/static/sounds/IRs/stadium.mp3"></sample-blam>
+  </reverb-blam>
+  <gain-blam gain="0.7"></gain-blam>
+  <limiter-blam></limiter-blam>
+</chain-blam>
+
 <synth-blam id="day" gain="0.5" notes="C3">
   <carrier-blam gain="0.75" curve="0 0, 1 12" release="16" type="triangle">
     <chain-blam>
@@ -111,13 +119,104 @@ elements:
   </chain-blam>
 </synth-blam>
 
-<synth-blam id="gong" notes="C3" out="bus" gain="0.8">
-  <carrier-blam curve="0 0, 1 0.1, 0 2">
-    <modulator-blam curve="0 0, 1 0.1, 0 1" ratio="2" gain="8000">
-      <blam-blam prop="gain" value="1000|2000|4000"></blam-blam>
-      <blam-blam prop="ratio" value="1|2|3|4|5"></blam-blam>
+<synth-blam id="gong" notes="C2" out="bus" gain="0.8">
+  <carrier-blam gain="0.6" curve="0 0, 1 0.1, 0 2" type="triangle">
+  </carrier-blam>
+  <carrier-blam curve="0 0, 1 0.25, 0 2" offset="16" type="triangle">
+    <chain-blam>
+      <gain-blam gain="1">
+        <blam-blam prop="gain" value="0~1"></blam-blam>
+      </gain-blam>
+    </chain-blam>
+  </carrier-blam>
+  <carrier-blam curve="0 0, 1 0.5, 0 2" offset="31" type="triangle">
+    <chain-blam>
+      <gain-blam gain="1">
+        <blam-blam prop="gain" value="0~1"></blam-blam>
+      </gain-blam>
+    </chain-blam>
+  </carrier-blam>
+  <carrier-blam curve="0 0, 1 1, 0 2" offset="24" type="triangle">
+    <chain-blam>
+      <gain-blam gain="1">
+        <blam-blam prop="gain" value="0~1"></blam-blam>
+      </gain-blam>
+    </chain-blam>
+  </carrier-blam>
+  <carrier-blam curve="0 0, 1 0.75, 0 2" offset="30" type="triangle">
+    <chain-blam>
+      <gain-blam gain="0.25">
+        <blam-blam prop="gain" value="0~0.25"></blam-blam>
+      </gain-blam>
+    </chain-blam>
+  </carrier-blam>
+  <envelope-blam prop="detune" curve="-200 0, 0 0.5"></envelope-blam>
+  <lfo-blam prop="detune" gain="20" beats="0.25"></lfo-blam>
+</synth-blam>
+
+<synth-blam id="bell" notes="C4" out="bus" gain="0.5">
+  <carrier-blam gain="1" curve="0 0, 1 0.01, 0.6 0.25, 0 7" release="5">
+    <modulator-blam ratio="2.5" gain="2000">
+      <blam-blam prop="gain" value="1000~4000"></blam-blam>
     </modulator-blam>
   </carrier-blam>
+  <carrier-blam gain="1.5" curve="0 0, 1 0.05, 0.6 0.5, 0 3" offset="7" release="5">
+    <modulator-blam ratio="2.8" gain="2000"></modulator-blam>
+    <chain-blam>
+      <pan-blam>
+        <lfo-blam prop="pan" gain="0.3" beats="1.7"></lfo-blam>
+      </pan-blam>
+    </chain-blam>
+    <blam-blam prop="offset" value="7|3|12"></blam-blam>
+  </carrier-blam>
+  <carrier-blam gain="0.5" curve="0 0, 1 0.5, 0.6 1.25, 0 6" offset="24" release=5">
+    <modulator-blam ratio="3.5" gain="3000">
+    </modulator-blam>
+    <chain-blam>
+      <gain-blam>
+        <lfo-blam gain="0.45" beats="2.3" invert></lfo-blam>
+      </gain-blam>
+      <pan-blam>
+        <lfo-blam prop="pan" gain="0.5" beats="3"></lfo-blam>
+      </pan-blam>
+    </chain-blam>
+    <blam-blam prop="offset" value="24|15|19"></blam-blam>
+  </carrier-blam>
+  <lfo-blam prop="detune" gain="20" beats="0.7"></lfo-blam>
+  <envelope-blam prop="detune" curve="0 0, -60 0.125, 0 0.5"></envelope-blam>
+</synth-blam>
+
+<synth-blam id="synth" gain="0.75" notes="C3 E3 G3 C4">
+  <carrier-blam gain="0.75" curve="0 0, 1 1, 0 6" release="4" type="sawtooth">
+    <lfo-blam prop="gain" gain="0.5" beats="0.61"></lfo-blam>
+    <chain-blam>
+      <gain-blam gain="0.5">
+        <lfo-blam prop="gain" gain="0.5" beats="17"></lfo-blam>
+      </gain-blam>
+      <pan-blam pan="0.3"></pan-blam>
+    </chain-blam>
+    <blam-blam prop="type" value="triangle|square|sine"></blam-blam>
+  </carrier-blam>
+  <carrier-blam gain="0.75" curve="0 0, 1 2, 0 11" release="4" type="sawtooth" offset="7">
+    <lfo-blam prop="gain" gain="0.5" beats="0.3"></lfo-blam>
+    <chain-blam>
+      <filter-blam freq="7000">
+        <lfo-blam prop="freq" gain="6500" q="5" beats="9"></lfo-blam>
+      </filter-blam>
+      <pan-blam pan="-0.3"></pan-blam>
+    </chain-blam>
+    <blam-blam prop="type" value="triangle|sawtooth|square|sine"></blam-blam>
+  </carrier-blam>
+  <lfo-blam prop="gain" gain="0.5" beats="0.25">
+    <lfo-blam prop="beats" gain="5" beats="5"></lfo-blam>
+  </lfo-blam>
+  <lfo-blam prop="detune" gain="25" beats="1">
+    <lfo-blam prop="gain" gain="15" beats="23"></lfo-blam>
+  </lfo-blam>
+  <chain-blam out="bus">
+    <echo-blam feedback="0.6" cutoff="2000"></echo-blam>
+    <limiter-blam></limiter-blam>
+  </chain-blam>
 </synth-blam>
 
 <synth-blam id="chime" notes="C5" gain="0.7">
@@ -129,7 +228,7 @@ elements:
       <pan-blam pan="0.5"></pan-blam>
     </chain-blam>
   </carrier-blam>
-  <carrier-blam curve="0 0, 1 0.02, 0 1" offset="7" delay="0.03~0.125">
+  <carrier-blam curve="0 0, 1 0.02, 0 1" offset="7" delay="0.03~0.125" type="triangle">
     <modulator-blam curve="0 0, 1 0.02, 0 0.7" ratio="2.414" gain="5000">
       <blam-blam prop="ratio" value="3~7"></blam-blam>
     </modulator-blam>
@@ -197,20 +296,53 @@ elements:
   <lfo-blam prop="detune" gain="10" beats="3"></lfo-blam>
 </synth-blam>
 
-<synth-blam id="wind" notes="C7" gain="0.6">
-  <carrier-blam curve="0 0, 1 8, 0 16" feedback="7000"></carrier-blam>
-  <chain-blam out="bus">
+<synth-blam id="wind" notes="C0" gain="0.2">
+  <carrier-blam curve="0 0, 1 8" feedback="1000">
+    <lfo-blam prop="detune" gain="1000" beats="14"></lfo-blam>
+  </carrier-blam>
+  <chain-blam out="busWind">
     <pan-blam pan="0">
-      <lfo-blam prop="pan" gain="0.6" beats="7"></lfo-blam>
+      <lfo-blam prop="pan" gain="0.6" beats="7.3"></lfo-blam>
     </pan-blam>
-    <filter-blam type="highpass" freq="600"></filter-blam>
-    <filter-blam freq="0" q="4">
-      <envelope-blam prop="freq" curve="0 1000, 7000 8, 0 16"></envelope-blam>
-      <lfo-blam prop="freq" gain="500" beats="3"></lfo-blam>
+    <filter-blam type="highpass" freq="700"></filter-blam>
+    <filter-blam freq="900" q="4">
+      <!--<envelope-blam prop="freq" curve="0 1000, 7000 8, 0 16"></envelope-blam>-->
+      <lfo-blam prop="freq" gain="100" beats="31"></lfo-blam>
+      <lfo-blam prop="freq" gain="200" beats="17"></lfo-blam>
+      <lfo-blam prop="freq" gain="50" beats="13"></lfo-blam>
     </filter-blam>
-    <phaser-blam beats="7"></phaser-blam>
+    <phaser-blam beats="8.7" q="0.5"></phaser-blam>
   </chain-blam>
 </synth-blam>
+
+<synth-blam notes="C8" gain="0.6">
+  <carrier-blam curve="1 0, 0 0.0001" feedback="5000">
+    <lfo-blam prop="detune" gain="1000" beats="9"></lfo-blam>
+  </carrier-blam>
+  <chain-blam out="bus">
+    <pan-blam pan="0">
+      <blam-blam prop="pan" value="-1~1"></blam-blam>
+    </pan-blam>
+    <filter-blam type="highpass" freq="1500"></filter-blam>
+  </chain-blam>
+  <blam-blam prop="detune" value="-1000~1000"></blam-blam>
+</synth-blam>
+
+<pad-blam id="rain" bank="steps" gain="0.5">
+  <chain-blam out="bus">
+    <pan-blam pan="0">
+      <blam-blam prop="pan" value="-1~1"></blam-blam>
+    </pan-blam>
+    <filter-blam type="highpass" freq="1000">
+    </filter-blam>
+    <filter-blam freq="5000">
+      <blam-blam prop="freq" value="2000~5000" chance="0.5"></blam-blam>
+    </filter-blam>
+    <echo-blam></echo-blam>
+  </chain-blam>
+  <blam-blam from="body" for="walk-step" prop="play"></blam-blam>
+  <blam-blam prop="detune" value="8000~16000"></blam-blam>
+</pad-blam>
 
 <div class="l-stack">
   <fieldset>
@@ -248,20 +380,48 @@ elements:
       <tap-blam to="#gong" prop="play">
         <button>gong</button>
       </tap-blam>
+      <tap-blam to="#bell" prop="play">
+        <button>bell</button>
+      </tap-blam>
       <tap-blam to="#chime" prop="play">
         <button>chime</button>
       </tap-blam>
       <tap-blam to="#wind" prop="play">
         <button>wind</button>
       </tap-blam>
+      <tap-blam to="#rainSequencer" prop="playStop">
+        <button>rain</button>
+      </tap-blam>
+      <tap-blam to="#synthSequencer" prop="playStop">
+        <button>synth</button>
+      </tap-blam>
     </div>
   </fieldset>
 </div>
 
+<bank-blam id="steps">
+  <sample-blam src="{{site.basedir}}/static/sounds/effects/step1.mp3"></sample-blam>
+  <sample-blam src="{{site.basedir}}/static/sounds/effects/step2.mp3"></sample-blam>
+  <sample-blam src="{{site.basedir}}/static/sounds/effects/step3.mp3"></sample-blam>
+  <sample-blam src="{{site.basedir}}/static/sounds/effects/step4.mp3"></sample-blam>
+  <sample-blam src="{{site.basedir}}/static/sounds/effects/step5.mp3"></sample-blam>
+</bank-blam>
 
 <sequencer-blam class="activity" id="sleepSequencer">
   <track-blam to="#sleep" chance="0.55">
     <bar-blam s="? ? 0"></bar-blam>
+  </track-blam>
+</sequencer-blam>
+
+<sequencer-blam id="synthSequencer">
+  <track-blam to="#synth">
+    <bar-blam s="? 0 0 0"></bar-blam>
+  </track-blam>
+</sequencer-blam>
+
+<sequencer-blam id="rainSequencer" scale="0.5">
+  <track-blam to="#rain" chance="0.8">
+    <bar-blam s="C7"></bar-blam>
   </track-blam>
 </sequencer-blam>
 

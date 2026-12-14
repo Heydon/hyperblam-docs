@@ -16,10 +16,10 @@
     <meta property="og:description" content="Documentation for HyperBlam. Make HTML make music.">
     
     
-    <meta property="og:image" content="https://hyperblam.how/static/images/card1.png">
+    <meta property="og:image" content="https://hyperblam.how/static/images/card4.png">
     
     
-    <meta property="og:image:alt" content="Drawing of some JavaScript entering some HTML and making it go blam blam.">
+    <meta property="og:image:alt" content="Cartoon demonstrating how a wah wah pedal works, moving the position of a frequency band.">
      
     <style>
       :root{--color-fore:#fff;--color-back:#000;color:var(--color-fore);background-color:var(--color-back);line-height:1.5; filter: brightness(0.9)}.l-flow>*+*{margin-block-start:var(--s-l)}.l-flow>p:not(:has(img))+p:not(:has(img)){margin-block-start:var(--s-s)}.l-view{min-block-size:100dvh;display:flex;flex-direction:column;margin:0}.l-view main{margin:var(--s-m) var(--s-s)}.l-skip:not(:focus-visible){transform:translateY(-200%)}.l-skip{outline:0;display:block;position:absolute;z-index:200;inset:0 0 auto 0;text-align:center;padding:var(--s-s);color:var(--color-back);background-color:var(--color-fore)}
@@ -100,7 +100,7 @@
     <div class="l-framed">
       
 <chain-blam id="bus">
-  <reverb-blam>
+  <reverb-blam mix="0.6">
     <sample-blam src="https://hyperblam.how/static/sounds/IRs/stadium.mp3"></sample-blam>
   </reverb-blam>
   <gain-blam gain="0.7"></gain-blam>
@@ -109,7 +109,7 @@
 </chain-blam>
 
 <chain-blam id="busWind">
-  <reverb-blam mix="1" cutoff="1000">
+  <reverb-blam mix="1">
     <sample-blam src="https://hyperblam.how/static/sounds/IRs/stadium.mp3"></sample-blam>
   </reverb-blam>
   <gain-blam gain="0.7"></gain-blam>
@@ -244,12 +244,12 @@
 </synth-blam>
 
 <synth-blam id="bell" notes="C4" out="bus" gain="0.5">
-  <carrier-blam gain="1" curve="0 0, 1 0.01, 0.6 0.25, 0 7" release="5">
+  <carrier-blam gain="1" curve="0 0, 1 0.01, 0.6 0.25, 0 7" release="8">
     <modulator-blam ratio="2.5" gain="2000">
       <blam-blam prop="gain" value="1000~4000"></blam-blam>
     </modulator-blam>
   </carrier-blam>
-  <carrier-blam gain="1.5" curve="0 0, 1 0.05, 0.6 0.5, 0 3" offset="7" release="5">
+  <carrier-blam gain="1.5" curve="0 0, 1 0.05, 0.6 0.5, 0 3" offset="7" release="8">
     <modulator-blam ratio="2.8" gain="2000"></modulator-blam>
     <chain-blam>
       <pan-blam>
@@ -258,7 +258,7 @@
     </chain-blam>
     <blam-blam prop="offset" value="7|3|12"></blam-blam>
   </carrier-blam>
-  <carrier-blam gain="0.5" curve="0 0, 1 0.5, 0.6 1.25, 0 6" offset="24" release="5&quot;">
+  <carrier-blam gain="0.5" curve="0 0, 1 0.5, 0.6 1.25, 0 6" offset="24" release="8">
     <modulator-blam ratio="3.5" gain="3000">
     </modulator-blam>
     <chain-blam>
@@ -333,19 +333,24 @@
   </chain-blam>
 </synth-blam>
 
-<synth-blam id="sleep" notes="E6 F#6 G6 A#6 C7" gain="0.5">
-  <carrier-blam curve="0 0, 1 0.02, 0.7 0.2, 0 1.5"></carrier-blam>
-  <carrier-blam curve="0 0, 1 0.02, 0 0.75" offset="12">
-    <blam-blam prop="gain" value="0~1"></blam-blam>
+<synth-blam id="sleep" notes="C3">
+  <carrier-blam curve="0 0, 1 0.1, 0.7 0.2, 0 1" feedback="9000">
+    <envelope-blam prop="feedback" curve="300 0, 2000 0.25 0 0.9"></envelope-blam>
+    <chain-blam>
+      <pan-blam pan="-0.7"></pan-blam>
+    </chain-blam>
+  </carrier-blam>
+  <carrier-blam curve="0 0, 1 0.1, 0.7 0.2, 0 1" feedback="9000">
+    <envelope-blam prop="feedback" curve="300 0, 3000 0.25 0 0.85"></envelope-blam>
+    <chain-blam>
+      <pan-blam pan="0.7"></pan-blam>
+    </chain-blam>
   </carrier-blam>
   <chain-blam out="bus">
-    <echo-blam feedback="0.3"></echo-blam>
-    <filter-blam type="highpass" freq="2000">
+    <filter-blam type="highpass" freq="1000">
       <lfo-blam prop="freq" gain="500" beats="10"></lfo-blam>
     </filter-blam>
-    <pan-blam pan="0">
-      <lfo-blam prop="pan" gain="0.5" beats="4.5"></lfo-blam>
-    </pan-blam>
+    <filter-blam freq="2000"></filter-blam>
   </chain-blam>
 </synth-blam>
 
@@ -404,6 +409,33 @@
   </chain-blam>
 </synth-blam>
 
+<synth-blam id="drone" notes="C1" gain="0.5">
+  <carrier-blam curve="0 0, 1 8" feedback="2000">
+    <lfo-blam prop="feedback" gain="500" beats="5"></lfo-blam>
+    <lfo-blam prop="feedback" gain="500" beats="7.1"></lfo-blam>
+    <lfo-blam prop="detune" gain="300" beats="3.7"></lfo-blam>
+    <chain-blam>
+      <pan-blam>
+        <lfo-blam prop="pan" gain="0.4" beats="4"></lfo-blam>
+      </pan-blam>
+    </chain-blam>
+  </carrier-blam>
+  <carrier-blam curve="0 0, 1 8" feedback="4000" offset="-6">
+    <lfo-blam prop="feedback" gain="500" beats="9.3"></lfo-blam>
+    <lfo-blam prop="feedback" gain="500" beats="5.9"></lfo-blam>
+    <lfo-blam prop="detune" gain="300" beats="4.1"></lfo-blam>
+    <chain-blam>
+      <pan-blam>
+        <lfo-blam prop="pan" gain="0.3" beats="3"></lfo-blam>
+      </pan-blam>
+    </chain-blam>
+  </carrier-blam>
+  <chain-blam out="busWind">
+    <filter-blam type="highpass" freq="200"></filter-blam>
+    <filter-blam freq="500"></filter-blam>
+  </chain-blam>
+</synth-blam>
+
 <synth-blam notes="C8" gain="0.6">
   <carrier-blam curve="1 0, 0 0.0001" feedback="5000">
     <lfo-blam prop="detune" gain="1000" beats="9"></lfo-blam>
@@ -454,9 +486,8 @@
         <button>meditate</button>
         <blam-blam to="#sleepSequencer" prop="stop"></blam-blam>
       </tap-blam>
-      <tap-blam to="#sleepSequencer" prop="play">
+      <tap-blam to="#sleep" prop="play">
         <button>sleep</button>
-        <blam-blam to="#meditate" prop="stop"></blam-blam>
       </tap-blam>
       <tap-blam to=".activity" prop="stop">
         <button>no activity</button>
@@ -477,6 +508,9 @@
       </tap-blam>
       <tap-blam to="#wind" prop="play">
         <button>wind</button>
+      </tap-blam>
+      <tap-blam to="#drone" prop="play">
+        <button>drone</button>
       </tap-blam>
       <tap-blam to="#rainSequencer" prop="playStop">
         <button>rain</button>

@@ -1,0 +1,135 @@
+---
+title: Tibet Your Sweet Ass
+bpm: 90
+elements: 
+  - Synth
+  - Chain
+  - Reverb
+  - Analyser
+  - Carrier
+  - Modulator
+  - Blam
+  - Pan
+  - Lfo
+  - Gain 
+  - Envelope
+---
+
+{% extends 'layouts/example-synth.njk' %}
+
+{% block audio %}
+<chain-blam id="bus">
+  <reverb-blam mix="0.85">
+    <sample-blam src="{{site.basedir}}/static/sounds/IRs/stadium.mp3"></sample-blam>
+  </reverb-blam>
+  <limiter-blam></limiter-blam>
+  <analyser-blam id="analyser"></analyser-blam>
+</chain-blam>
+
+<synth-blam id="bell" out="bus">
+  <carrier-blam gain="1" curve="0 0, 1 0.01, 0.6 0.25, 0 7" release="8">
+    <modulator-blam ratio="2.5" gain="2000">
+      <blam-blam prop="gain" value="1000~4000"></blam-blam>
+    </modulator-blam>
+  </carrier-blam>
+  <carrier-blam gain="1.5" curve="0 0, 1 0.05, 0.6 0.5, 0 3" offset="7" release="8">
+    <modulator-blam ratio="2.8" gain="2000"></modulator-blam>
+    <chain-blam>
+      <pan-blam>
+        <lfo-blam prop="pan" gain="0.3" beats="1.7"></lfo-blam>
+      </pan-blam>
+    </chain-blam>
+    <blam-blam prop="offset" value="7|3|12"></blam-blam>
+  </carrier-blam>
+  <carrier-blam gain="0.5" curve="0 0, 1 0.5, 0.6 1.25, 0 6" offset="24" release="8">
+    <modulator-blam ratio="3.5" gain="3000"></modulator-blam>
+    <chain-blam>
+      <gain-blam>
+        <lfo-blam gain="0.45" beats="2.3" invert></lfo-blam>
+      </gain-blam>
+      <pan-blam>
+        <lfo-blam prop="pan" gain="0.5" beats="3"></lfo-blam>
+      </pan-blam>
+    </chain-blam>
+    <blam-blam prop="offset" value="24|15|19"></blam-blam>
+  </carrier-blam>
+  <lfo-blam prop="detune" gain="20" beats="0.7"></lfo-blam>
+  <envelope-blam prop="detune" curve="0 0, -75 0.125, 0 0.5"></envelope-blam>
+</synth-blam>
+
+<sequencer-blam scale="4">
+  <track-blam to="#bell">
+    <bar-blam s="A3 0 0 0 0 0 0 0"></bar-blam>
+    <bar-blam s="A3 0 0 0 0 0 0 0"></bar-blam>
+    <bar-blam s="A3 0 0 A3 0 0 0 0"></bar-blam>
+    <bar-blam s="A3 0 0 0 0 0 0 0"></bar-blam>
+    <bar-blam s="A3 0 0 0 0 0 0 0"></bar-blam>
+    <bar-blam s="A3 0 A3 0 0 0 0 0"></bar-blam>
+  </track-blam>
+</sequencer-blam>
+
+<tap-blam to="sequencer-blam" prop="playStop">
+  <button aria-pressed="false" class="u-round" aria-label="play">{% icon 'playStop' %}</button>
+  <blam-blam to="rings-blam" prop="startStop"></blam-blam>
+</tap-blam>
+
+{% endblock %}
+
+{% block dialog %}
+
+{% renderTemplate "md" %}
+
+The [standing bell](https://en.wikipedia.org/wiki/Standing_bell) can be struck or stroked and can assist in meditation. The long sustain and complex, shimmering overtones are quite soothing.
+
+Here, I’ve used frequency modulation over multiple carriers to emulate the sound. Sinusoidal tremolo (gain modulation) creates the subtle shimmering effect. 
+
+```html
+<carrier-blam gain="1" curve="0 0, 1 0.01, 0.6 0.25, 0 7" release="8">
+  <modulator-blam ratio="2.5" gain="2000">
+    <blam-blam prop="gain" value="1000~4000"></blam-blam>
+  </modulator-blam>
+</carrier-blam>
+<carrier-blam gain="1.5" curve="0 0, 1 0.05, 0.6 0.5, 0 3" offset="7" release="8">
+  <modulator-blam ratio="2.8" gain="2000"></modulator-blam>
+  <chain-blam>
+    <pan-blam>
+      <lfo-blam prop="pan" gain="0.3" beats="1.7"></lfo-blam>
+    </pan-blam>
+  </chain-blam>
+  <blam-blam prop="offset" value="7|3|12"></blam-blam>
+</carrier-blam>
+<carrier-blam gain="0.5" curve="0 0, 1 0.5, 0.6 1.25, 0 6" offset="24" release="8">
+  <modulator-blam ratio="3.5" gain="3000"></modulator-blam>
+  <chain-blam>
+    <gain-blam>
+      <lfo-blam gain="0.45" beats="2.3" invert></lfo-blam>
+    </gain-blam>
+    <pan-blam>
+      <lfo-blam prop="pan" gain="0.5" beats="3"></lfo-blam>
+    </pan-blam>
+  </chain-blam>
+  <blam-blam prop="offset" value="24|15|19"></blam-blam>
+</carrier-blam>
+```
+
+The `<blam-blam>` elements cycle through different overtone frequencies. Accompanied by a `<blam-blam>` that randomizes the principle carrier’s `gain` (modulation index) value between `1000` and `4000`, each strick of the bell is different. You can listen (and meditate) to this indefinitely and you’ll never hear quite the same strike/sound twice.
+
+```html 
+<modulator-blam ratio="2.5" gain="2000">
+  <blam-blam prop="gain" value="1000~4000"></blam-blam>
+</modulator-blam>
+```
+
+Perhaps the most important ingredient is reverb. The “stadium” impulse response creates an enormous space which—despite the name—is serviceable for evoking a large temple interior. 
+
+```html 
+<reverb-blam mix="0.85">
+  <sample-blam src="/static/sounds/IRs/stadium.mp3"></sample-blam>
+</reverb-blam>
+```
+
+
+
+{% endrenderTemplate %}
+
+{% endblock %}
